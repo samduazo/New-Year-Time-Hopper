@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Time-Zone Hopper</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Background layer (JS will swap its image) -->
+  <div id="bg"></div>
+
+  <main>
+    <!-- Central focus card -->
+    <article id="card">
+      <p class="label">Next city to celebrate</p>
+
+      <span id="flag">🏳️</span>
+      <h1 id="city-name">Manila</h1>
+      <p id="country-name">Philippines</p>
+
+      <p id="countdown">00:00:00</p>
+
+      <section class="facts">
+        <h2>Did You Know?</h2>
+        <p id="fact-text">A fun fact will appear here.</p>
+      </section>
+
+      <div class="actions">
+        <button id="next-btn">See Next City →</button>
+        <button id="test-btn">🎉 Test Midnight Effect</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Celebration overlay (hidden until midnight) -->
+  <div id="celebration" class="hidden">
+    <h2 id="celebration-msg">Happy New Year!</h2>
+  </div>
+
+  <!-- Confetti library, then your own scripts (order matters) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

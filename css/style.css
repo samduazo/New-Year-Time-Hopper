@@ -1,0 +1,181 @@
+  /* Design tokens  */
+  :root {
+    --accent: #ffd166;
+    --text: #ffffff;
+    --text-soft: rgba(255, 255, 255, 0.85);
+    --font-main: "Segoe UI", system-ui, sans-serif;
+    --font-clock: "Courier New", monospace;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+  }
+
+  /* Reset and base  */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-main);
+    color: var(--text);
+    background: #0b1026;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /*  Background  */
+  #bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-size: cover;
+    background-position: center;
+    background-color: #0b1026;
+  }
+
+  /* Light overlay */
+  #bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), rgba(0,0,0,0.75));
+  }
+
+  /*  Layout */
+  main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  /* #card is now just an invisible wrapper: no box, no blur */
+  #card {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    text-shadow: var(--shadow);
+  }
+
+  .label {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  #flag {
+    display: block;
+    font-size: 2.5rem;
+    margin: 0.5rem 0 0.25rem;
+  }
+
+  #city-name {
+    font-size: 2rem;
+  }
+
+  #country-name {
+    color: var(--text-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  /* countdown */
+  #countdown {
+    font-family: var(--font-clock);
+    font-size: clamp(4rem, 18vw, 11rem);
+    font-weight: bold;
+    line-height: 1;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    margin: 0.5rem 0 2rem;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+  }
+
+  /* Facts */
+  .facts {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    min-height: 100px;
+  }
+
+  .facts h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  #fact-text {
+    line-height: 1.5;
+    font-size: 1rem;
+  }
+
+  /* Buttons */
+  .actions {
+    display: flex;
+    justify-content: center;
+  }
+
+  button {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: #1a1a2e;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  /* Test button */
+  #test-btn {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    background: rgba(0, 0, 0, 0.55);
+    color: var(--text);
+    border: 2px solid var(--accent);
+  }
+
+  /* Celebration overlay */
+  #celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.6);
+  }
+
+  #celebration.hidden {
+    display: none;
+  }
+
+  #celebration-msg {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(255, 209, 102, 0.6);
+  }
+
+  /* Small screens */
+  @media (max-width: 480px) {
+    #city-name { font-size: 1.6rem; }
+    #test-btn { font-size: 0.85rem; right: 0.75rem; bottom: 0.75rem; }
+  }
