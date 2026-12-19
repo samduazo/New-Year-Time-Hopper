@@ -69,9 +69,10 @@
   }
 
   #flag {
-    display: block;
-    font-size: 2.5rem;
-    margin: 0.5rem 0 0.25rem;
+  display: block;
+  width: 64px;
+  margin: 0.5rem auto 0.25rem;
+  border-radius: 4px;
   }
 
   #city-name {

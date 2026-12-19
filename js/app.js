@@ -1,7 +1,16 @@
-const bg = document.getElementById("bg");
-bg.style.backgroundImage = "url('images/manila-skyline.jpg')";
-
 const midnightTime = Date.UTC(2027, 0, 1, 0 - 8);
+
+function showCity(city){
+    document.getElementById("city-name").textContent = city.name;
+    document.getElementById("country-name").textContent = city.country;
+    document.getElementById("fact-text").textContent = city.facts[0];
+    const background = document.getElementById("bg");
+    const pic = document.getElementById("flag");
+    
+    pic.src = "https://flagcdn.com/w80/" + city.flag + ".png";
+    background.style.backgroundImage = "url('"+ city.image +"')";
+}
+showCity(cities[0]);
 
 function formatTime(ms){
     const totalSeconds = Math.floor(ms / 1000);
@@ -19,3 +28,5 @@ function tick(){
 }
 tick();
 setInterval(tick, 1000);
+
+
