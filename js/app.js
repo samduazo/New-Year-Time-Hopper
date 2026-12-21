@@ -1,3 +1,4 @@
+let factIndex = 0;
 let currentIndex = 0;
 let currentCity = cities[currentIndex];
 const nextBtn = document.getElementById("next-btn");
@@ -5,14 +6,22 @@ const nextBtn = document.getElementById("next-btn");
 function showCity(city){
     document.getElementById("city-name").textContent = city.name;
     document.getElementById("country-name").textContent = city.country;
-    document.getElementById("fact-text").textContent = city.facts[0];
     const background = document.getElementById("bg");
     const pic = document.getElementById("flag");
-    
     pic.src = "https://flagcdn.com/w80/" + city.flag + ".png";
     background.style.backgroundImage = "url('"+ city.image +"')";
 }
 showCity(currentCity);
+
+function showFact(city){
+    document.getElementById("fact-text").textContent = city.facts[factIndex];
+}
+
+setInterval(function(){
+    factIndex = (factIndex + 1) %currentCity.facts.length;
+    showCity(currentCity);
+    showFact(currentCity);
+}, 6000);
 
 function formatTime(ms){
     const totalSeconds = Math.floor(ms / 1000);
@@ -38,5 +47,6 @@ function getMidnight(city){
 nextBtn.addEventListener("click", function(){
     currentIndex = (currentIndex + 1) % cities.length;
     currentCity =  cities[currentIndex];
+    factIndex = 0;
     showCity(currentCity);
 })
