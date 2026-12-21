@@ -1,4 +1,6 @@
-let currentCity = cities[0];
+let currentIndex = 0;
+let currentCity = cities[currentIndex];
+const nextBtn = document.getElementById("next-btn");
 
 function showCity(city){
     document.getElementById("city-name").textContent = city.name;
@@ -33,3 +35,8 @@ function getMidnight(city){
     return Date.UTC(2027, 0, 1, 0 - city.utcOffset);
 }
 
+nextBtn.addEventListener("click", function(){
+    currentIndex = (currentIndex + 1) % cities.length;
+    currentCity =  cities[currentIndex];
+    showCity(currentCity);
+})
