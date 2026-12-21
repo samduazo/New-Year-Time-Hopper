@@ -1,4 +1,4 @@
-const midnightTime = Date.UTC(2027, 0, 1, 0 - 8);
+let currentCity = cities[0];
 
 function showCity(city){
     document.getElementById("city-name").textContent = city.name;
@@ -10,7 +10,7 @@ function showCity(city){
     pic.src = "https://flagcdn.com/w80/" + city.flag + ".png";
     background.style.backgroundImage = "url('"+ city.image +"')";
 }
-showCity(cities[0]);
+showCity(currentCity);
 
 function formatTime(ms){
     const totalSeconds = Math.floor(ms / 1000);
@@ -22,11 +22,14 @@ function formatTime(ms){
 }   
 
 function tick(){
-    const msLeft = midnightTime - Date.now();
+    const msLeft = getMidnight(currentCity) - Date.now();
     document.getElementById("countdown").textContent = formatTime(msLeft);
 
 }
 tick();
 setInterval(tick, 1000);
 
+function getMidnight(city){
+    return Date.UTC(2027, 0, 1, 0 - city.utcOffset);
+}
 
