@@ -16,10 +16,10 @@ showCity(currentCity);
 function showFact(city){
     document.getElementById("fact-text").textContent = city.facts[factIndex];
 }
+showFact(currentCity);
 
 setInterval(function(){
-    factIndex = (factIndex + 1) %currentCity.facts.length;
-    showCity(currentCity);
+    factIndex = (factIndex + 1) % currentCity.facts.length;
     showFact(currentCity);
 }, 6000);
 
@@ -49,4 +49,5 @@ nextBtn.addEventListener("click", function(){
     currentCity =  cities[currentIndex];
     factIndex = 0;
     showCity(currentCity);
-})
+    showFact(currentCity);
+});
