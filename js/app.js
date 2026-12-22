@@ -31,18 +31,20 @@ function formatTime(ms){
 
     return String(hours).padStart(2, "0") + ":" + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
 }   
+function getMidnight(city){
+    return Date.UTC(2027, 0, 1, 0 - city.utcOffset);
+}
 
 function tick(){
     const msLeft = getMidnight(currentCity) - Date.now();
-    document.getElementById("countdown").textContent = formatTime(msLeft);
+    if (msLeft <= 0){
+        celebrate();
+    }
+    document.getElementById("countdown").textContent = formatTime(Math.max(0, msLeft));
 
 }
 tick();
 setInterval(tick, 1000);
-
-function getMidnight(city){
-    return Date.UTC(2027, 0, 1, 0 - city.utcOffset);
-}
 
 function goToNextCity(){
     currentIndex = (currentIndex + 1) % cities.length;
