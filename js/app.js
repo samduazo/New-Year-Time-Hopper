@@ -1,5 +1,18 @@
 let factIndex = 0;
-let currentIndex = 0;
+let isCelebrating = false;
+
+const toCelebrate = cities.find(function (c) {
+    return getMidnight(c) > Date.now();
+});
+const start = toCelebrate || cities[0];
+
+const done = cities.filter(function(c){
+    return getMidnight(c) <= Date.now();
+}).map(function(c){
+    return c.name;
+});
+
+let currentIndex = cities.indexOf(start);
 let currentCity = cities[currentIndex];
 const nextBtn = document.getElementById("next-btn");
 
@@ -37,11 +50,11 @@ function getMidnight(city){
 
 function tick(){
     const msLeft = getMidnight(currentCity) - Date.now();
-    if (msLeft <= 0){
+    if (msLeft  <= 0 && !isCelebrating && !done.includes(currentCity.name)){
+        done.push(currentCity.name);
         celebrate();
     }
     document.getElementById("countdown").textContent = formatTime(Math.max(0, msLeft));
-
 }
 tick();
 setInterval(tick, 1000);
@@ -54,7 +67,7 @@ function goToNextCity(){
     showFact(currentCity);
 }
 nextBtn.addEventListener("click", goToNextCity);
-let isCelebrating = false;
+
 
 function celebrate(){
     if (isCelebrating) return;
