@@ -51,3 +51,17 @@ nextBtn.addEventListener("click", function(){
     showCity(currentCity);
     showFact(currentCity);
 });
+
+function celebrate(){
+    const celebration = document.getElementById("celebration");
+    celebration.classList.remove("hidden");
+
+    setTimeout(function(){
+        celebration.classList.add("hidden");
+    },3000)
+    
+}
+const testBtn = document.getElementById("test-btn");
+testBtn.addEventListener("click", function(){
+    celebrate();
+})
