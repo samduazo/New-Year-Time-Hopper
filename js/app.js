@@ -56,9 +56,21 @@ function celebrate(){
     const celebration = document.getElementById("celebration");
     celebration.classList.remove("hidden");
 
+    const celebrateId = setInterval(function(){
+        confetti({
+        particleCount: 100,   // how many pieces
+        spread: 70,           // how wide the burst fans out (degrees)
+        origin: { y: 0.6 }    // where it starts: 0 = top, 1 = bottom of screen
+        });
+    }, 500)
+
+    setTimeout(function(){
+        clearInterval(celebrateId);
+    }, 5000)
+
     setTimeout(function(){
         celebration.classList.add("hidden");
-    },3000)
+    },6000)
     
 }
 const testBtn = document.getElementById("test-btn");
