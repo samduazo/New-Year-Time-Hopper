@@ -44,36 +44,41 @@ function getMidnight(city){
     return Date.UTC(2027, 0, 1, 0 - city.utcOffset);
 }
 
-nextBtn.addEventListener("click", function(){
+function goToNextCity(){
     currentIndex = (currentIndex + 1) % cities.length;
     currentCity =  cities[currentIndex];
     factIndex = 0;
     showCity(currentCity);
     showFact(currentCity);
-});
+}
+nextBtn.addEventListener("click", goToNextCity);
+let isCelebrating = false;
 
 function celebrate(){
+    if (isCelebrating) return;
+    isCelebrating = true;
+
     const celebration = document.getElementById("celebration");
     celebration.classList.remove("hidden");
 
     const celebrateId = setInterval(function(){
         confetti({
-        particleCount: 100,   // how many pieces
-        spread: 70,           // how wide the burst fans out (degrees)
-        origin: { y: 0.6 }    // where it starts: 0 = top, 1 = bottom of screen
+        particleCount: 100,   
+        spread: 70,          
+        origin: { y: 0.6 },
+        zIndex: 100
         });
-    }, 500)
+    }, 500);
 
     setTimeout(function(){
         clearInterval(celebrateId);
-    }, 5000)
+    }, 5000);
 
     setTimeout(function(){
         celebration.classList.add("hidden");
-    },6000)
-    
+        goToNextCity();
+        isCelebrating = false;
+    },6000);
 }
 const testBtn = document.getElementById("test-btn");
-testBtn.addEventListener("click", function(){
-    celebrate();
-})
+testBtn.addEventListener("click", celebrate);
